@@ -1,3 +1,3 @@
-import app from './dist/app.bundle.mjs'
+import app from './runtime.bundle.mjs'
 
 export default app

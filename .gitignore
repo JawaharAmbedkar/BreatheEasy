@@ -5,3 +5,4 @@ dist/
 !.env.example
 !**/.env.example
 *.tsbuildinfo
+backend/runtime.bundle.mjs
