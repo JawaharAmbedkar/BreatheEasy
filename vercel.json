@@ -4,7 +4,13 @@
     "backend": {
       "root": "backend",
       "framework": "express",
-      "entrypoint": "src/app.mts"
+      "entrypoint": "src/app.mts",
+      "buildCommand": "npm run build && npm prune --omit=dev",
+      "functions": {
+        "src/app.mts": {
+          "includeFiles": "node_modules/**"
+        }
+      }
     },
     "frontend": {
       "root": "frontend",
