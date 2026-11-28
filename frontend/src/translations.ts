@@ -315,6 +315,12 @@ const hindi: Record<string, string> = {
   'Sensitive groups may experience effects. Consider reducing prolonged or heavy outdoor exertion.': 'संवेदनशील लोगों को असर हो सकता है। लंबे या कठिन बाहरी काम कम करने पर विचार करें।',
   'Everyone may begin to experience effects. Reduce prolonged or heavy outdoor exertion.': 'सभी लोगों पर असर शुरू हो सकता है। लंबे या कठिन बाहरी काम कम करें।',
   'Follow local emergency guidance and avoid outdoor exposure.': 'स्थानीय आपातकालीन सलाह मानें और बाहर जाने से बचें।',
+  'Ask by voice': 'आवाज़ से पूछें',
+  'Stop voice input': 'आवाज़ रिकॉर्ड करना रोकें',
+  'Listening…': 'सुन रहा है…',
+  'Voice input is not supported in this browser. Please type your question instead.': 'इस ब्राउज़र में आवाज़ से सवाल पूछना उपलब्ध नहीं है। कृपया सवाल लिखें।',
+  'Microphone access was denied. Allow it in your browser settings and try again.': 'माइक्रोफ़ोन की अनुमति नहीं मिली। ब्राउज़र सेटिंग में अनुमति देकर फिर कोशिश करें।',
+  'Voice input failed. Please type your question or try again.': 'आवाज़ से इनपुट नहीं हो सका। कृपया सवाल लिखें या फिर कोशिश करें।',
 }
 
 export function translate(language: Language, source: string): string {
