@@ -1,20 +1,23 @@
 import type { AirData, ApiError, FamilyMember, Favorite, Place, User } from './types'
 
-const API = import.meta.env.VITE_API_URL || ''
+const API = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
 export const googleSignInUrl = `${API}/api/auth/google`
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const headers = new Headers(options.headers)
+  if (options.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
   const response = await fetch(`${API}/api${path}`, {
     credentials: 'include',
     ...options,
-    headers: {
-      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
-      ...options.headers,
-    },
+    headers,
   })
   if (!response.ok) {
-    const result = await response.json().catch(() => ({}))
-    const error = new Error(result.error || 'Something went wrong. Please try again.') as ApiError
+    let message: unknown
+    try {
+      const result = await response.json() as { error?: unknown }
+      message = result.error
+    } catch { /* Use the generic message for non-JSON responses. */ }
+    const error = new Error(typeof message === 'string' ? message : 'Something went wrong. Please try again.') as ApiError
     error.status = response.status
     throw error
   }

@@ -1,30 +1,16 @@
 import express from 'express'
-import type { ErrorRequestHandler, RequestHandler } from 'express'
 import helmet from 'helmet'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
 import { rateLimit } from 'express-rate-limit'
-import { ZodError } from 'zod'
 import { requireAuth } from './middleware/auth.js'
+import { errorHandler, notFound } from './middleware/errors.js'
 import airRoutes from './routes/air.js'
 import authRoutes from './routes/auth.js'
 import accountRoutes from './routes/account.js'
 import assistantRoutes from './routes/assistant.js'
 
 export const app = express()
-const notFound: RequestHandler = (_req, res) => {
-  res.status(404).json({ error: 'This endpoint could not be found.' })
-}
-const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
-  if (res.headersSent) return next(error)
-  if (error instanceof ZodError) {
-    return res.status(400).json({ error: 'Please check the information and try again.', details: error.issues })
-  }
-  if (error?.code === 'P2002') return res.status(409).json({ error: 'This record already exists.' })
-  if (error?.statusCode === 502) return res.status(502).json({ error: error.message })
-  console.error(error)
-  return res.status(500).json({ error: 'Something went wrong. Please try again.' })
-}
 app.disable('x-powered-by')
 app.use(helmet())
 const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173').split(',').map((origin) => origin.trim())
