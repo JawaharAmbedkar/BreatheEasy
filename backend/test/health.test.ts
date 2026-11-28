@@ -13,6 +13,12 @@ test('health endpoint is public and protected account endpoints require a sessio
     assert.deepEqual(await health.json(), { status: 'ok' })
     const privateResponse = await fetch(`${base}/api/account/family`)
     assert.equal(privateResponse.status, 401)
+
+    const invalidSearch = await fetch(`${base}/api/air/search?q=x`)
+    assert.equal(invalidSearch.status, 400)
+    const errorBody = await invalidSearch.json() as { error: string; details: unknown[] }
+    assert.equal(errorBody.error, 'Please check the information and try again.')
+    assert.ok(Array.isArray(errorBody.details))
   } finally {
     await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()))
   }

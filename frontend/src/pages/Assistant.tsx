@@ -5,7 +5,7 @@ import { api } from '../api'
 import { useApp } from '../context'
 import { Card, PageHeading } from '../components/ui'
 
-type Message = { role: 'assistant' | 'user'; text: string; demo?: boolean }
+type Message = { role: 'assistant' | 'user'; text: string; language?: 'en' | 'hi' | 'pa'; demo?: boolean }
 const starters = [
   'What can I do when the AQI is high?',
   'How can I reduce cooking smoke indoors?',
@@ -15,7 +15,7 @@ const starters = [
 export default function Assistant() {
   const { air, place } = useApp()
   const [language, setLanguage] = useState<'en' | 'hi' | 'pa'>('en')
-  const [messages, setMessages] = useState<Message[]>([{ role: 'assistant', text: 'Namaste! Ask me about air quality, indoor air, or a family routine. I’ll keep it simple—and I won’t guess live readings or diagnose health conditions.' }])
+  const [messages, setMessages] = useState<Message[]>([{ role: 'assistant', language: 'en', text: 'Namaste! Ask me about air quality, indoor air, or a family routine. I’ll keep it simple—and I won’t guess live readings or diagnose health conditions.' }])
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -34,7 +34,7 @@ export default function Assistant() {
       : `No current live reading is available for ${place.name}. Do not make up a reading.`
     try {
       const result = await api.chat(text, language, context)
-      setMessages((items) => [...items, { role: 'assistant', text: result.reply, demo: result.demo }])
+      setMessages((items) => [...items, { role: 'assistant', language, text: result.reply, demo: result.demo }])
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : 'The assistant could not respond.')
     } finally { setBusy(false) }
@@ -43,7 +43,7 @@ export default function Assistant() {
   return <div className="page-stack">
     <PageHeading eyebrow="PLAIN-LANGUAGE AIR GUIDANCE" title="Ask what’s on your mind." description="Get practical, cautious guidance about smog, indoor air, and routines. For current conditions, use the live reading shown in the app." action={<label className="language-control">Language<select value={language} onChange={(event) => setLanguage(event.target.value as typeof language)}><option value="en">English</option><option value="hi">हिंदी</option><option value="pa">ਪੰਜਾਬੀ</option></select></label>} />
     <div className="assistant-layout"><Card className="chat-card"><div className="chat-header"><span className="chat-avatar"><Bot size={19} /></span><div><strong>Breathe Easy assistant</strong><span><i /> Here to help, not diagnose</span></div><Sparkles size={17} className="chat-spark" /></div>
-      <div className="chat-messages" role="log" aria-label="Assistant conversation" aria-relevant="additions" aria-atomic="false">{messages.map((message, index) => <div key={`${index}-${message.role}`} className={`chat-message message-${message.role}`}><span className="message-avatar" aria-hidden="true">{message.role === 'assistant' ? <Wind size={15} /> : 'You'}</span><div className="message-bubble"><p>{message.text}</p>{message.demo && <small>General fallback response · no live AQI generated</small>}</div></div>)}{busy && <div className="chat-message" role="status" aria-label="Assistant is responding"><span className="message-avatar" aria-hidden="true"><Wind size={15} /></span><div className="typing-indicator" aria-hidden="true"><i /><i /><i /></div></div>}<div ref={endRef} /></div>
+      <div className="chat-messages" role="log" aria-label="Assistant conversation" aria-relevant="additions" aria-atomic="false">{messages.map((message, index) => <div key={`${index}-${message.role}`} className={`chat-message message-${message.role}`}><span className="message-avatar" aria-hidden="true">{message.role === 'assistant' ? <Wind size={15} /> : 'You'}</span><div className="message-bubble"><p lang={message.role === 'assistant' ? message.language : undefined}>{message.text}</p>{message.demo && <small>General fallback response · no live AQI generated</small>}</div></div>)}{busy && <div className="chat-message" role="status" aria-label="Assistant is responding"><span className="message-avatar" aria-hidden="true"><Wind size={15} /></span><div className="typing-indicator" aria-hidden="true"><i /><i /><i /></div></div>}<div ref={endRef} /></div>
       {error && <div role="alert" className="error-banner chat-error">{error}</div>}
       {messages.length === 1 && <div className="starter-questions"><span>TRY ASKING</span>{starters.map((question) => <button key={question} onClick={() => void send(question)}>{question}</button>)}</div>}
       <form className="chat-input" onSubmit={(event: FormEvent) => { event.preventDefault(); void send() }}><input aria-label="Ask the assistant" value={input} onChange={(event) => setInput(event.target.value)} maxLength={1500} placeholder="Ask a question about air quality…" /><button aria-label="Send question" disabled={!input.trim() || busy}><Send size={17} /></button></form>

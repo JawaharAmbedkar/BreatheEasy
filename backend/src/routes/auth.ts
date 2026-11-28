@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { rateLimit } from 'express-rate-limit'
 import { currentUserController, loginController, logoutController, registerController } from '../controllers/auth.js'
 import { googleCallbackController, googleStartController } from '../controllers/googleAuth.js'
+import { asyncHandler } from '../middleware/asyncHandler.js'
 import { requireAuth } from '../middleware/auth.js'
 
 const router = Router()
@@ -14,9 +15,9 @@ const credentialsLimiter = rateLimit({
 
 router.get('/google', googleStartController)
 router.get('/google/callback', googleCallbackController)
-router.post('/register', credentialsLimiter, registerController)
-router.post('/login', credentialsLimiter, loginController)
+router.post('/register', credentialsLimiter, asyncHandler(registerController))
+router.post('/login', credentialsLimiter, asyncHandler(loginController))
 router.post('/logout', logoutController)
-router.get('/me', requireAuth, currentUserController)
+router.get('/me', requireAuth, asyncHandler(currentUserController))
 
 export default router
