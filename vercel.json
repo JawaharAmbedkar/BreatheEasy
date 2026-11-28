@@ -8,10 +8,7 @@
       "buildCommand": "npm run build && npm prune --omit=dev && mkdir -p ../node_modules && cp -R node_modules/. ../node_modules/",
       "functions": {
         "dist/app.mjs": {
-          "includeFiles": [
-            "dist/**",
-            "node_modules/**"
-          ]
+          "includeFiles": "{dist,node_modules}/**"
         }
       }
     },
