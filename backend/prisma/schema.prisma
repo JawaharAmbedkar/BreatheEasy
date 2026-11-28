@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id              String             @id @default(cuid())
+  name            String
+  email           String             @unique
+  passwordHash    String?
+  googleId        String?            @unique
+  createdAt       DateTime           @default(now())
+  favorites       FavoriteLocation[]
+  familyMembers   FamilyMember[]
+  checklistItems  ChecklistItem[]
+}
+
+model FavoriteLocation {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  country   String   @default("India")
+  latitude  Float
+  longitude Float
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, latitude, longitude])
+  @@index([userId, createdAt])
+}
+
+model FamilyMember {
+  id            String   @id @default(cuid())
+  userId        String
+  name          String
+  ageBand       String
+  sensitivities String[] @default([])
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model ChecklistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  itemKey   String
+  completed Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, itemKey])
+  @@index([userId, updatedAt])
+}
