@@ -1,0 +1,14 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { resolveTheme } from '../../frontend/src/themePreference.ts'
+
+test('theme preference follows the saved choice before the system preference', () => {
+  assert.equal(resolveTheme('dark', false), 'dark')
+  assert.equal(resolveTheme('light', true), 'light')
+})
+
+test('theme preference follows the operating system when there is no saved choice', () => {
+  assert.equal(resolveTheme(null, true), 'dark')
+  assert.equal(resolveTheme(null, false), 'light')
+  assert.equal(resolveTheme('invalid', true), 'dark')
+})

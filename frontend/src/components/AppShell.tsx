@@ -4,6 +4,7 @@ import { Activity, Bell, Bot, ChevronDown, CloudSun, House, Leaf, LogOut, MapPin
 import { api } from '../api'
 import { useApp } from '../context'
 import type { Place } from '../types'
+import { ThemeToggle } from './ThemeToggle'
 
 const navigation = [
   { to: '/', label: 'Overview', icon: CloudSun, end: true },
@@ -126,6 +127,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>}
           </div>
           <div className="topbar-right">
+            <ThemeToggle compact />
             <div className="live-status" role="status" aria-live="polite"><span aria-hidden="true" className={airLoading ? 'status-loading' : ''} />{airLoading ? 'Updating air data' : air ? 'Live data' : 'Data unavailable'}</div>
             <NavLink className="alerts-shortcut" to="/alerts" aria-label="View air alerts"><Bell size={18} />{air && air.current.aqi > 100 && <i />}</NavLink>
             <div className="top-avatar" aria-hidden="true">{user.name[0]?.toUpperCase()}</div>

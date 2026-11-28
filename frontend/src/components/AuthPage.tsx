@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { ArrowRight, Leaf, ShieldCheck, Wind } from 'lucide-react'
 import { api, googleSignInUrl } from '../api'
 import type { User } from '../types'
+import { ThemeToggle } from './ThemeToggle'
 
 export function AuthPage({ onAuthenticated, apiUnavailable, googleMessage }: {
   onAuthenticated: (user: User) => void
@@ -35,8 +36,14 @@ export function AuthPage({ onAuthenticated, apiUnavailable, googleMessage }: {
   return (
     <main id="main-content" className="auth-page">
       <a className="skip-link" href="#auth-form">Skip to sign-in form</a>
+      <header className="auth-topbar">
+        <a className="brand" href="/" aria-label="Breathe Easy home">
+          <span className="brand-icon" aria-hidden="true"><Wind size={20} /></span>
+          <span>Breathe<span className="brand-light">Easy</span></span>
+        </a>
+        <ThemeToggle />
+      </header>
       <section className="auth-story">
-        <a className="brand" href="/"><span className="brand-icon"><Wind size={20} /></span><span>Breathe<span className="brand-light">Easy</span></span></a>
         <div className="auth-copy">
           <span className="eyebrow"><Leaf size={14} /> AIR THAT WORKS FOR YOUR FAMILY</span>
           <h1>Small choices.<br /><em>Breathable days.</em></h1>
@@ -52,6 +59,7 @@ export function AuthPage({ onAuthenticated, apiUnavailable, googleMessage }: {
       <section className="auth-panel">
         <form id="auth-form" className="auth-card" aria-busy={busy} onSubmit={submit}>
           <span className="eyebrow">{register ? 'A CLEARER START' : 'WELCOME BACK'}</span>
+          <h1 className="mobile-auth-heading">{register ? 'Create your account' : 'Sign in to Breathe Easy'}</h1>
           <h2>{register ? 'Create your account' : 'Your air, at a glance'}</h2>
           <p>{register ? 'Make a private space for your family’s daily air plan.' : 'Sign in to pick up where your family left off.'}</p>
           {apiUnavailable && <div role="status" className="offline-banner">The account service is currently unreachable. Please try again when the API is online.</div>}

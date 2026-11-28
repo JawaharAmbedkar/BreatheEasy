@@ -41,6 +41,7 @@ All private database queries are scoped to the authenticated user. Family record
 - **Assistant:** Gemini-powered Q&A through the backend, with an explicitly labeled general fallback when Gemini is not configured. It must not invent readings or diagnose illness.
 - **In-app air notes:** Current AQI and a recent rising-trend note when supported by available hourly readings. The app does not send push notifications or monitor in the background.
 - **Google sign-in:** Server-side OAuth 2.0 authorization-code flow with PKCE and state validation. Verified Google emails are linked to an existing account or create a new account.
+- **Light and dark themes:** Starts with the device preference, follows system changes until a theme is chosen, and remembers the user's choice.
 
 ## AQI and data limitations
 
