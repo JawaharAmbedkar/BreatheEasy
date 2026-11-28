@@ -4,11 +4,14 @@
     "backend": {
       "root": "backend",
       "framework": "express",
-      "entrypoint": "src/app.mts",
+      "entrypoint": "dist/app.mjs",
       "buildCommand": "npm run build && npm prune --omit=dev && mkdir -p ../node_modules && cp -R node_modules/. ../node_modules/",
       "functions": {
-        "src/app.mts": {
-          "includeFiles": "node_modules/**"
+        "dist/app.mjs": {
+          "includeFiles": [
+            "dist/**",
+            "node_modules/**"
+          ]
         }
       }
     },
