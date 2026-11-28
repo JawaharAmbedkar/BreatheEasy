@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { app } from '../src/app.js'
+import { app } from '../src/app.mjs'
 
 test('health endpoint is public and protected account endpoints require a session', async () => {
   const server = app.listen(0)
