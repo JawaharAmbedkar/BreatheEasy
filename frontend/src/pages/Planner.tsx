@@ -37,6 +37,6 @@ export default function Planner() {
     {familyError && <p className="family-plan-error" role="status">{familyError}</p>}
     {!familyError && family.length > 0 && <div className="family-plan-note"><ShieldCheck size={15} /><span>{sensitiveProfiles.length ? `Your saved household notes include ${sensitiveProfiles.length} profile${sensitiveProfiles.length === 1 ? '' : 's'} that may benefit from extra care on poor-air days.` : 'Your saved family profiles are included in this household plan.'} Individual needs vary; follow personal clinical advice.</span></div>}
     <div className="health-note">{t('If anyone has symptoms or a respiratory condition, use their clinician’s advice for personal decisions.')}</div></Card></div>
-    <Card className="school-note"><School size={18} /><div><strong>School routine, minus the rush</strong><p>Check school and local authority notices on severe-air days. Keep outdoor waits brief and avoid idling at pickup points.</p></div></Card>
+    <Card className="school-note"><School size={18} /><div><strong>{t('School routine, minus the rush')}</strong><p>{t('Check school and local authority notices on severe-air days. Keep outdoor waits brief and avoid idling at pickup points.')}</p></div></Card>
   </div>
 }
