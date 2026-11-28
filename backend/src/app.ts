@@ -32,3 +32,5 @@ app.use('/api/account', accountRoutes)
 app.use('/api/assistant', assistantRoutes)
 app.use(notFound)
 app.use(errorHandler)
+
+export default app
