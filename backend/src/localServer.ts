@@ -1,5 +1,5 @@
 import 'dotenv/config'
-import { app } from './app.mjs'
+import { app } from './application.mjs'
 import { prisma } from './lib/prisma.js'
 
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {

@@ -5,7 +5,7 @@
       "root": "backend",
       "framework": "express",
       "entrypoint": "vercel.mts",
-      "buildCommand": "npm run build && ./node_modules/.bin/esbuild dist/app.mjs --bundle --platform=node --format=esm --packages=external --outfile=runtime.bundle.mjs && npm prune --omit=dev && mkdir -p ../node_modules && cp -R node_modules/. ../node_modules/",
+      "buildCommand": "npm run build && ./node_modules/.bin/esbuild dist/application.mjs --bundle --platform=node --format=esm --packages=external --outfile=runtime.bundle.mjs && npm prune --omit=dev && mkdir -p ../node_modules && cp -R node_modules/. ../node_modules/",
       "functions": {
         "vercel.mts": {
           "includeFiles": "{runtime.bundle.mjs,node_modules/**}"
