@@ -5,7 +5,7 @@
       "root": "backend",
       "framework": "express",
       "entrypoint": "src/app.mts",
-      "buildCommand": "npm run build && npm prune --omit=dev",
+      "buildCommand": "npm run build && npm prune --omit=dev && mkdir -p ../node_modules && cp -R node_modules/. ../node_modules/",
       "functions": {
         "src/app.mts": {
           "includeFiles": "node_modules/**"
