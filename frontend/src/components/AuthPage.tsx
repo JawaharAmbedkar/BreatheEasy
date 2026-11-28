@@ -33,7 +33,8 @@ export function AuthPage({ onAuthenticated, apiUnavailable, googleMessage }: {
   }
 
   return (
-    <main className="auth-page">
+    <main id="main-content" className="auth-page">
+      <a className="skip-link" href="#auth-form">Skip to sign-in form</a>
       <section className="auth-story">
         <a className="brand" href="/"><span className="brand-icon"><Wind size={20} /></span><span>Breathe<span className="brand-light">Easy</span></span></a>
         <div className="auth-copy">
@@ -49,7 +50,7 @@ export function AuthPage({ onAuthenticated, apiUnavailable, googleMessage }: {
         <p className="auth-note">Built for India's winter air. Informed by real data.</p>
       </section>
       <section className="auth-panel">
-        <form className="auth-card" onSubmit={submit}>
+        <form id="auth-form" className="auth-card" aria-busy={busy} onSubmit={submit}>
           <span className="eyebrow">{register ? 'A CLEARER START' : 'WELCOME BACK'}</span>
           <h2>{register ? 'Create your account' : 'Your air, at a glance'}</h2>
           <p>{register ? 'Make a private space for your family’s daily air plan.' : 'Sign in to pick up where your family left off.'}</p>

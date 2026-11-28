@@ -65,7 +65,7 @@ export default function Family() {
         <div className="privacy-callout"><ShieldCheck size={16} /><span>These details are stored with your account and never shown to other users. Avoid adding medical records or unnecessary personal detail.</span></div>
       </Card>
       <Card className="family-members-card"><div className="section-heading"><div><span className="eyebrow">YOUR FAMILY SPACE</span><h2>Saved profiles</h2><p>{members.length} of 20 profiles</p></div><span className="family-heart"><Heart size={20} /></span></div>
-        {loading ? <div className="inline-loading">Loading profiles…</div> : !members.length ? <EmptyState title="A space for your people">Add a profile only if it helps your daily routine. This is optional.</EmptyState> :
+        {loading ? <div className="inline-loading" role="status" aria-live="polite">Loading profiles…</div> : !members.length ? <EmptyState title="A space for your people">Add a profile only if it helps your daily routine. This is optional.</EmptyState> :
           <div className="member-list">{members.map((member) => <article className="member-card" key={member.id}>
             <div className="member-avatar"><HeartPulse size={18} /></div><div className="member-main"><strong>{member.name}</strong><span>{ageBands.find(([value]) => value === member.ageBand)?.[1] ?? member.ageBand}</span>
               {member.sensitivities.length > 0 && <div className="member-tags">{member.sensitivities.map((item) => <span key={item}>{sensitivities.find(([value]) => value === item)?.[1] ?? item}</span>)}</div>}

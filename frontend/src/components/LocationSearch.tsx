@@ -26,15 +26,15 @@ export function LocationSearch({ onSelect }: { onSelect: (place: Place) => void 
     return () => { active = false; window.clearTimeout(timer) }
   }, [query])
 
-  return <div className="location-search">
-    <Search size={17} />
-    <input aria-label="Search a city" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search a city to check its air…" />
-    {query && <div className="search-results">
+  return <div className="location-search" aria-busy={busy}>
+    <Search size={17} aria-hidden="true" />
+    <input aria-label="Search a city" aria-controls="location-search-results" aria-expanded={Boolean(query)} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search a city to check its air…" />
+    {query && <div className="search-results" id="location-search-results" aria-live="polite" aria-relevant="additions text">
       {busy && <span className="search-hint">Looking up locations…</span>}
-      {!busy && error && <span className="search-hint error-text">{error}</span>}
+      {!busy && error && <span className="search-hint error-text" role="alert">{error}</span>}
       {!busy && !error && !results.length && query.trim().length >= 2 && <span className="search-hint">No matching cities found.</span>}
-      {results.map((place) => <button key={`${place.name}-${place.latitude}`} onClick={() => { onSelect(place); setQuery('') }}>
-        <MapPin size={15} /><span>{place.name}<small>{[place.admin1, place.country].filter(Boolean).join(', ')}</small></span>
+      {results.map((place) => <button type="button" key={`${place.name}-${place.latitude}`} onClick={() => { onSelect(place); setQuery('') }}>
+        <MapPin size={15} aria-hidden="true" /><span>{place.name}<small>{[place.admin1, place.country].filter(Boolean).join(', ')}</small></span>
       </button>)}
     </div>}
   </div>

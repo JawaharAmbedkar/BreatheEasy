@@ -81,7 +81,7 @@ export default function App() {
     user, logout, place, setPlace, air, airError, airLoading, refreshAir,
   }) : null, [user, logout, place, setPlace, air, airError, airLoading, refreshAir])
 
-  if (loading) return <div className="boot"><span className="brand-icon">b.</span><span>Breathe Easy</span></div>
+  if (loading) return <div className="boot" role="status" aria-live="polite"><span className="brand-icon" aria-hidden="true">b.</span><span>Breathe Easy</span></div>
   if (!user) return <AuthPage onAuthenticated={(profile) => { setUser(profile); setApiUnavailable(false) }} apiUnavailable={apiUnavailable} googleMessage={googleMessage} />
 
   return (

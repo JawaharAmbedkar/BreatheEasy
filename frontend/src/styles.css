@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
   font-family: 'DM Sans', sans-serif;
   color: #23332a;
   background: #f5f7f2;
@@ -10,7 +11,7 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   --ink: #24352b;
-  --muted: #78857b;
+  --muted: #536156;
   --line: #e4e9e1;
   --forest: #244b36;
   --green: #537b5b;
@@ -26,7 +27,7 @@ body { margin: 0; min-width: 320px; min-height: 100vh; background: #f5f7f2; }
 button, input, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { color: inherit; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #87a78b; outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid #315d3b; outline-offset: 3px; }
 a { color: inherit; text-decoration: none; }
 button:disabled { cursor: not-allowed; opacity: .6; }
 .app-shell { min-height: 100vh; }
@@ -101,12 +102,12 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 .hero-value-row strong { color: #2e4935; font: 700 62px/.95 'Manrope', sans-serif; letter-spacing: -3px; }
 .hero-value-row > span { padding-bottom: 7px; color: #7b8a7c; font-size: 9px; font-weight: 700; letter-spacing: .8px; }
 .aqi-badge { width: fit-content; display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 9px; border: 1px solid var(--tone-border, #d5e4d4); border-radius: 99px; color: var(--tone, #608369); background: rgb(255 255 255 / 70%); font-size: 9px; font-weight: 700; }
-.aqi-badge.tone-good { --tone: #5e8264; --tone-border: #d9e8d6; }
-.aqi-badge.tone-moderate { --tone: #a48442; --tone-border: #eee2c3; }
-.aqi-badge.tone-sensitive { --tone: #b7783f; --tone-border: #edd9c4; }
-.aqi-badge.tone-unhealthy { --tone: #b1684b; --tone-border: #efd3c7; }
-.aqi-badge.tone-very-unhealthy { --tone: #97638b; --tone-border: #e8d5e6; }
-.aqi-badge.tone-hazardous { --tone: #99515b; --tone-border: #e9cbd1; }
+.aqi-badge.tone-good { --tone: #3f6346; --tone-border: #d9e8d6; }
+.aqi-badge.tone-moderate { --tone: #725715; --tone-border: #eee2c3; }
+.aqi-badge.tone-sensitive { --tone: #804512; --tone-border: #edd9c4; }
+.aqi-badge.tone-unhealthy { --tone: #7b3e2d; --tone-border: #efd3c7; }
+.aqi-badge.tone-very-unhealthy { --tone: #633d61; --tone-border: #e8d5e6; }
+.aqi-badge.tone-hazardous { --tone: #752e3d; --tone-border: #e9cbd1; }
 .aqi-scale { color: #88948a; font-size: 7px; font-weight: 600; letter-spacing: .7px; }
 .hero-air-copy > p { max-width: 410px; margin: 10px 0 15px; color: #718074; font-size: 10px; line-height: 1.6; }
 .button { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; border: 1px solid transparent; border-radius: 8px; font-size: 10px; font-weight: 600; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
@@ -160,12 +161,12 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 .location-title p { margin: 0; color: #8a948b; font-size: 8px; }
 .live-reading { display: flex; align-items: center; gap: 15px; margin: 25px 0 21px; }
 .aqi-ring { width: 106px; height: 106px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; flex-direction: column; border: 5px solid var(--tone-border, #d8e6d5); border-radius: 50%; color: var(--tone, #628168); background: var(--tone-bg, #eff5ed); }
-.tone-ring-good { --tone: #5e8264; --tone-bg: #edf5eb; --tone-border: #d9e8d6; }
-.tone-ring-moderate { --tone: #a48442; --tone-bg: #faf4e5; --tone-border: #eee2c3; }
-.tone-ring-sensitive { --tone: #b7783f; --tone-bg: #fbf0e4; --tone-border: #edd9c4; }
-.tone-ring-unhealthy { --tone: #b1684b; --tone-bg: #faece6; --tone-border: #efd3c7; }
-.tone-ring-very-unhealthy { --tone: #97638b; --tone-bg: #f5ebf5; --tone-border: #e8d5e6; }
-.tone-ring-hazardous { --tone: #99515b; --tone-bg: #f7e9ec; --tone-border: #e9cbd1; }
+.tone-ring-good { --tone: #3f6346; --tone-bg: #edf5eb; --tone-border: #d9e8d6; }
+.tone-ring-moderate { --tone: #725715; --tone-bg: #faf4e5; --tone-border: #eee2c3; }
+.tone-ring-sensitive { --tone: #804512; --tone-bg: #fbf0e4; --tone-border: #edd9c4; }
+.tone-ring-unhealthy { --tone: #7b3e2d; --tone-bg: #faece6; --tone-border: #efd3c7; }
+.tone-ring-very-unhealthy { --tone: #633d61; --tone-bg: #f5ebf5; --tone-border: #e8d5e6; }
+.tone-ring-hazardous { --tone: #752e3d; --tone-bg: #f7e9ec; --tone-border: #e9cbd1; }
 .aqi-ring strong { font: 700 31px 'Manrope', sans-serif; letter-spacing: -1px; }
 .aqi-ring span { font-size: 7px; font-weight: 700; letter-spacing: .7px; }
 .live-reading > div:last-child { min-width: 0; }
@@ -578,4 +579,17 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Keep keyboard focus and supporting text easy to see. */
+.skip-link { position: fixed; z-index: 100; top: 10px; left: 10px; padding: 10px 14px; border: 2px solid #315d3b; border-radius: 8px; color: #fff; background: #244b36; transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+.app-shell :is(p, small, label, .eyebrow, .nav-caption, .nav-link, .user-info span, .location-popover label, .location-results button small, .muted, .live-status, .page-title-row, .date-label, .hero-value-row > span, .aqi-scale, .hero-stats span, .hero-stats small, .pollutant-row span, .pollutant-row small, .data-footnote, .chart-legend, .chart-caption, .search-hint, .count-chip, .progress-pill, .favorite-location small, .routine-status, .health-note, .travel-note, .language-control, .message-bubble small, .starter-questions > span, .chat-disclaimer, .alert-kind, .footer) { color: #536156; }
+.auth-page :is(p, small, label, .eyebrow, .auth-note, .auth-foot, .auth-divider, .auth-switch, .secure-note) { color: #536156; }
+.app-shell :is(input, textarea)::placeholder, .auth-page input::placeholder { color: #59675c; opacity: 1; }
+.error-banner, .inline-error, .error-text, .family-plan-error { color: #843c30; }
+.offline-banner { color: #70571f; }
+@media (forced-colors: active) {
+  :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline-color: Highlight; }
+  .nav-active { border: 1px solid Highlight; }
 }

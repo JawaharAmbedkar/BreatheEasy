@@ -53,7 +53,7 @@ export default function LiveAir() {
           <DataFootnote time={air.fetchedAt} timezone={air.timezone} />
         </Card>}
       <Card className="live-trend-card"><div className="section-heading"><div><span className="eyebrow">RECENT READINGS</span><h2>Last 24 hours</h2><p>A view of how conditions have moved</p></div><button className="icon-btn" onClick={() => void refreshAir()} disabled={airLoading} aria-label="Refresh air data"><RefreshCw size={16} className={airLoading ? 'spin' : ''} /></button></div>
-        {air ? <div className="chart-wrap live-chart"><ResponsiveContainer width="100%" height="100%"><AreaChart data={air.history} margin={{ left: -15, right: 4, top: 10, bottom: 0 }}>
+        {air ? <div className="chart-wrap live-chart" role="img" aria-label={`Area chart showing hourly US AQI readings for ${place.name} over the last 24 hours. Current reading: ${air.current.aqi}.`}><ResponsiveContainer width="100%" height="100%"><AreaChart data={air.history} margin={{ left: -15, right: 4, top: 10, bottom: 0 }}>
           <defs><linearGradient id="live-aqi-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#5c8064" stopOpacity={0.25} /><stop offset="100%" stopColor="#5c8064" stopOpacity={0} /></linearGradient></defs>
           <CartesianGrid stroke="#e8ece5" strokeDasharray="3 5" vertical={false} />
           <XAxis dataKey="time" tickFormatter={(value: string) => new Date(value).toLocaleTimeString('en-IN', { hour: 'numeric', timeZone: air.timezone })} tickLine={false} axisLine={false} tick={{ fill: '#88928a', fontSize: 10 }} minTickGap={35} />

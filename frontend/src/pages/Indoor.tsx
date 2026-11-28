@@ -52,7 +52,7 @@ export default function Indoor() {
   return <div className="page-stack">
     <PageHeading eyebrow="PRACTICAL, LOW-COST CHANGES" title="A little fresher, room by room." description="Start with the changes that cost nothing. These habits can reduce common indoor pollution sources but can’t guarantee clean air." action={<div className="progress-pill"><span>{done}/{total}</span> checked</div>} />
     {error && <div role="alert" className="error-banner">{error}</div>}
-    {loading && <div className="inline-loading">Loading your saved checklist…</div>}
+    {loading && <div className="inline-loading" role="status" aria-live="polite">Loading your saved checklist…</div>}
     <div className="room-grid">{rooms.map(({ name, icon: Icon, color, tips, tasks }) => <Card className="room-card" key={name}>
       <div className="room-head"><span className={`room-icon room-${color}`}><Icon size={19} /></span><div><span className="eyebrow">ROOM GUIDE</span><h2>{name}</h2></div></div>
       <ul className="room-tips">{tips.map((tip) => <li key={tip}><Sparkles size={14} />{tip}</li>)}</ul>

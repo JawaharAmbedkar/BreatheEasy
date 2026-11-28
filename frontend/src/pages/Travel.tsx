@@ -33,7 +33,7 @@ export default function Travel() {
       <form className="form-stack" onSubmit={submit}>
         <label>Starting area<input value={origin} onChange={(event) => { setOrigin(event.target.value); setPlanned(false) }} placeholder="e.g. Home or neighbourhood" maxLength={70} /></label>
         <label>Where to?<input required value={destination} onChange={(event) => { setDestination(event.target.value); setPlanned(false) }} placeholder="e.g. School, office, market" maxLength={70} /></label>
-        <fieldset><legend>What works best for this trip?</legend><div className="mode-options">{travelModes.map(({ id, label, icon: Icon, detail }) => <button type="button" className={`mode-option ${mode === id ? 'mode-selected' : ''}`} key={id} onClick={() => { setMode(id); setPlanned(false) }}><Icon size={18} /><span><strong>{label}</strong><small>{detail}</small></span>{mode === id && <Check size={15} />}</button>)}</div></fieldset>
+        <fieldset><legend>What works best for this trip?</legend><div className="mode-options">{travelModes.map(({ id, label, icon: Icon, detail }) => <button type="button" aria-pressed={mode === id} className={`mode-option ${mode === id ? 'mode-selected' : ''}`} key={id} onClick={() => { setMode(id); setPlanned(false) }}><Icon size={18} aria-hidden="true" /><span><strong>{label}</strong><small>{detail}</small></span>{mode === id && <Check size={15} aria-hidden="true" />}</button>)}</div></fieldset>
         <button className="button primary wide" type="submit">Build my trip note <Check size={16} /></button>
       </form>
     </Card>

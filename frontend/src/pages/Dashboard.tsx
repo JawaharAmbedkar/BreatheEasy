@@ -32,7 +32,7 @@ export default function Dashboard() {
       <div className="dashboard-grid">
         <Card className="trend-card">
           <div className="section-heading"><div><span className="eyebrow">THE LAST 24 HOURS</span><h2>AQI trend</h2><p>Hourly readings from your selected area</p></div><Link className="quiet-link" to="/live">Details <ArrowRight size={14} /></Link></div>
-          <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%">
+          <div className="chart-wrap" role="img" aria-label={`Area chart showing hourly US AQI readings for ${place.name} over the last 24 hours. Current reading: ${air.current.aqi}.`}><ResponsiveContainer width="100%" height="100%">
             <AreaChart data={air.history} margin={{ left: -18, right: 4, top: 10, bottom: 0 }}>
               <defs><linearGradient id="aqi-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#638b6e" stopOpacity={0.28} /><stop offset="100%" stopColor="#638b6e" stopOpacity={0} /></linearGradient></defs>
               <CartesianGrid stroke="#e8ece5" strokeDasharray="3 5" vertical={false} />
