@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Check, CircleHelp, CookingPot, DoorOpen, House, ShieldCheck, Sparkles, ToyBrick, Wind } from 'lucide-react'
 import { api } from '../api'
 import { Card, PageHeading } from '../components/ui'
+import { useLanguage } from '../language'
 
 const rooms = [
   {
@@ -27,6 +28,7 @@ const rooms = [
 ]
 
 export default function Indoor() {
+  const { t } = useLanguage()
   const [checked, setChecked] = useState<Record<string, boolean>>({})
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
@@ -50,20 +52,20 @@ export default function Indoor() {
   const total = rooms.reduce((sum, room) => sum + room.tasks.length, 0)
   const done = Object.values(checked).filter(Boolean).length
   return <div className="page-stack">
-    <PageHeading eyebrow="PRACTICAL, LOW-COST CHANGES" title="A little fresher, room by room." description="Start with the changes that cost nothing. These habits can reduce common indoor pollution sources but can’t guarantee clean air." action={<div className="progress-pill"><span>{done}/{total}</span> checked</div>} />
+    <PageHeading eyebrow={t('PRACTICAL, LOW-COST CHANGES')} title={t('A little fresher, room by room.')} description={t('Start with the changes that cost nothing. These habits can reduce common indoor pollution sources but can’t guarantee clean air.')} action={<div className="progress-pill"><span>{done}/{total}</span> {t('checked')}</div>} />
     {error && <div role="alert" className="error-banner">{error}</div>}
     {loading && <div className="inline-loading" role="status" aria-live="polite">Loading your saved checklist…</div>}
     <div className="room-grid">{rooms.map(({ name, icon: Icon, color, tips, tasks }) => <Card className="room-card" key={name}>
-      <div className="room-head"><span className={`room-icon room-${color}`}><Icon size={19} /></span><div><span className="eyebrow">ROOM GUIDE</span><h2>{name}</h2></div></div>
-      <ul className="room-tips">{tips.map((tip) => <li key={tip}><Sparkles size={14} />{tip}</li>)}</ul>
-      <div className="checklist-block"><span className="checklist-label">YOUR CHECKLIST</span>{tasks.map((task) => <label className={`check-item ${checked[task.key] ? 'checked' : ''}`} key={task.key}>
+      <div className="room-head"><span className={`room-icon room-${color}`}><Icon size={19} /></span><div><span className="eyebrow">{t('ROOM GUIDE')}</span><h2>{t(name)}</h2></div></div>
+      <ul className="room-tips">{tips.map((tip) => <li key={tip}><Sparkles size={14} />{t(tip)}</li>)}</ul>
+      <div className="checklist-block"><span className="checklist-label">{t('YOUR CHECKLIST')}</span>{tasks.map((task) => <label className={`check-item ${checked[task.key] ? 'checked' : ''}`} key={task.key}>
         <input type="checkbox" checked={Boolean(checked[task.key])} disabled={loading || savingKey === task.key} onChange={() => void toggle(task.key)} />
-        <span className="custom-check"><Check size={13} /></span><span>{task.label}</span>
+        <span className="custom-check"><Check size={13} /></span><span>{t(task.label)}</span>
       </label>)}</div>
     </Card>)}</div>
-    <div className="affordable-grid"><Card className="affordable-card"><span className="affordable-icon"><Wind size={19} /></span><span className="eyebrow">LOW OR NO COST</span><h3>Try these first</h3><p>Use a damp cloth, avoid indoor smoke and burning, and keep cooking fumes moving outdoors where possible.</p></Card>
-      <Card className="affordable-card"><span className="affordable-icon blue"><ShieldCheck size={19} /></span><span className="eyebrow">IF YOU’RE CONSIDERING A DEVICE</span><h3>Choose for your room</h3><p>Check clean-air delivery rate, room size, filter replacement cost, and whether the device avoids ozone. Follow manufacturer guidance.</p></Card>
-      <Card className="affordable-card"><span className="affordable-icon warm"><CircleHelp size={19} /></span><span className="eyebrow">KEEP IT REAL</span><h3>Plants aren’t a purifier</h3><p>Houseplants can be lovely, but they do not replace ventilation decisions, source control, or a correctly sized air cleaner.</p></Card></div>
-    <div className="health-note"><ShieldCheck size={16} /> These are general home tips, not a substitute for clinical or local public-health guidance.</div>
+    <div className="affordable-grid"><Card className="affordable-card"><span className="affordable-icon"><Wind size={19} /></span><span className="eyebrow">{t('LOW OR NO COST')}</span><h3>{t('Try these first')}</h3><p>{t('Use a damp cloth, avoid indoor smoke and burning, and keep cooking fumes moving outdoors where possible.')}</p></Card>
+      <Card className="affordable-card"><span className="affordable-icon blue"><ShieldCheck size={19} /></span><span className="eyebrow">{t('IF YOU’RE CONSIDERING A DEVICE')}</span><h3>{t('Choose for your room')}</h3><p>{t('Check clean-air delivery rate, room size, filter replacement cost, and whether the device avoids ozone. Follow manufacturer guidance.')}</p></Card>
+      <Card className="affordable-card"><span className="affordable-icon warm"><CircleHelp size={19} /></span><span className="eyebrow">{t('KEEP IT REAL')}</span><h3>{t('Plants aren’t a purifier')}</h3><p>{t('Houseplants can be lovely, but they do not replace ventilation decisions, source control, or a correctly sized air cleaner.')}</p></Card></div>
+    <div className="health-note"><ShieldCheck size={16} /> {t('These are general home tips, not a substitute for clinical or local public-health guidance.')}</div>
   </div>
 }

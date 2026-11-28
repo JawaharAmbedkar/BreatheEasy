@@ -466,6 +466,13 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 .theme-toggle { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; border: 1px solid #dce5da; border-radius: 9px; color: #38563e; background: #fff; font: 600 10px 'DM Sans', sans-serif; cursor: pointer; }
 .theme-toggle:hover { border-color: #9fb59e; background: #f4f8f2; }
 .theme-toggle-compact { width: 38px; min-width: 38px; min-height: 38px; padding: 0; }
+.language-picker { min-height: 38px; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid #dce5da; border-radius: 9px; color: #38563e; background: #fff; }
+.language-picker select { min-width: 76px; min-height: 34px; border: 0; outline: 0; color: inherit; background: transparent; font: 600 9px 'DM Sans', sans-serif; }
+.language-picker-compact { min-height: 38px; }
+.sr-only { width: 1px; height: 1px; position: absolute; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+.sidebar-language { margin-top: auto; padding: 0 4px 12px; }
+.sidebar-language .language-picker { width: 100%; justify-content: flex-start; }
+.sidebar-language .language-picker select { flex: 1; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pulse { 50% { opacity: .35; } }
@@ -659,7 +666,7 @@ button:disabled { cursor: not-allowed; opacity: .6; }
   background: #1b271f;
   box-shadow: var(--shadow);
 }
-:root[data-theme="dark"] :is(.soft-card, .privacy-callout, .favorites-empty, .assistant-live-context, .routine-status, .count-chip, .progress-pill, .travel-condition, .trip-result, .family-reminder, .chat-header, .message-bubble, .message-user .message-bubble, .empty-state, .offline-banner, .error-banner, .inline-error) {
+:root[data-theme="dark"] :is(.soft-card, .privacy-callout, .favorites-empty, .assistant-live-context, .routine-status, .count-chip, .progress-pill, .travel-condition, .trip-result, .family-reminder, .health-note, .chat-header, .message-bubble, .message-user .message-bubble, .empty-state, .offline-banner, .error-banner, .inline-error) {
   border-color: #394b3e;
   color: #dbe6dd;
   background: #202d24;
@@ -680,6 +687,13 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 :root[data-theme="dark"] .nav-link:hover,
 :root[data-theme="dark"] .theme-toggle:hover { color: #f0f5f0; background: #26352a; }
 :root[data-theme="dark"] .theme-toggle { border-color: #435747; color: #e1ece2; background: #1b271f; }
+:root[data-theme="dark"] .language-picker { border-color: #435747; color: #e1ece2; background: #1b271f; }
+:root[data-theme="dark"] .language-picker select { color: #e1ece2; background: #1b271f; }
+:root[data-theme="dark"] .language-picker option { color: #e1ece2; background: #1b271f; }
+:root[data-theme="dark"] .sensitivity-options label { border-color: #435747; color: #d6e1d8; background: #202d24; }
+:root[data-theme="dark"] .sensitivity-options label.sensitivity-selected { border-color: #6e9a73; color: #f0f5f0; background: #314a36; }
+:root[data-theme="dark"] .sensitivity-options input { color-scheme: dark; accent-color: #9aca9e; }
+:root[data-theme="dark"] .health-note svg { color: #a9d7ae; }
 :root[data-theme="dark"] .button.primary,
 :root[data-theme="dark"] .chat-input button { color: #fff; }
 :root[data-theme="dark"] .auth-card input,

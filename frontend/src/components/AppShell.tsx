@@ -3,7 +3,9 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Activity, Bell, Bot, ChevronDown, CloudSun, House, Leaf, LogOut, MapPin, Menu, Plane, Sparkles, Users, Wind, X } from 'lucide-react'
 import { api } from '../api'
 import { useApp } from '../context'
+import { useLanguage } from '../language'
 import type { Place } from '../types'
+import { LanguageSelect } from './LanguageSelect'
 import { ThemeToggle } from './ThemeToggle'
 
 const navigation = [
@@ -25,6 +27,7 @@ const defaultPlace: Place = { name: 'New Delhi', country: 'India', latitude: 28.
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, logout, place, setPlace, air, airLoading } = useApp()
+  const { language, t } = useLanguage()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -87,14 +90,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const locationSearchStatus = query.trim().length < 2
     ? ''
     : searching
-      ? 'Searching for locations…'
-      : searchError || (results.length ? `${results.length} locations found.` : 'No matching locations found.')
+      ? t('Searching for locations…')
+      : searchError || (results.length ? `${results.length} ${t('locations found.')}` : t('No matching locations found.'))
 
-  const menu = <nav ref={mobileNavigation} id="primary-navigation" className="side-nav" aria-label="Main navigation">
-    <span className="nav-caption">YOUR AIR SPACE</span>
+  const menu = <nav ref={mobileNavigation} id="primary-navigation" className="side-nav" aria-label={t('Main navigation')}>
+    <span className="nav-caption">{t('YOUR AIR SPACE')}</span>
     {navigation.map(({ to, label, icon: Icon, end }) => (
       <NavLink key={to} to={to} end={end} onClick={() => { if (mobileOpen) closeMobileNav() }} className={({ isActive }) => `nav-link ${isActive ? 'nav-active' : ''}`}>
-        <Icon size={18} strokeWidth={1.8} /><span>{label}</span>
+        <Icon size={18} strokeWidth={1.8} /><span>{t(label)}</span>
         {to === '/alerts' && air && air.current.aqi > 100 && <i className="nav-alert" aria-hidden="true" />}
       </NavLink>
     ))}
@@ -102,44 +105,45 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="app-shell">
-      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <a className="skip-link" href="#main-content">{t('Skip to main content')}</a>
       {mobileOpen && <button className="mobile-backdrop" aria-label="Close navigation" aria-hidden="true" tabIndex={-1} onClick={closeMobileNav} />}
       <aside className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}>
-        <a className="brand" href="/"><span className="brand-icon"><Wind size={20} /></span><span>Breathe<span className="brand-light">Easy</span><small>YOUR FAMILY AIR GUIDE</small></span></a>
+        <a className="brand" href="/"><span className="brand-icon"><Wind size={20} /></span><span>Breathe<span className="brand-light">Easy</span><small>{t('YOUR FAMILY AIR GUIDE')}</small></span></a>
         {menu}
-        <div className="sidebar-card"><div className="sidebar-leaf"><Leaf size={17} /></div><strong>One breath at a time</strong><p>Small, doable habits make healthier routines stick.</p><NavLink to="/planner">See today’s plan <span>↗</span></NavLink></div>
-        <div className="user-row"><div className="user-avatar">{user.name[0]?.toUpperCase()}</div><div className="user-info"><strong>{user.name}</strong><span>Private family space</span></div><button className="icon-btn" onClick={signOut} aria-label="Sign out"><LogOut size={17} /></button></div>
+        <div className="sidebar-card"><div className="sidebar-leaf"><Leaf size={17} /></div><strong>{t('One breath at a time')}</strong><p>{t('Small, doable habits make healthier routines stick.')}</p><NavLink to="/planner">{t('See today’s plan')} <span>↗</span></NavLink></div>
+        <div className="sidebar-language"><LanguageSelect /></div>
+        <div className="user-row"><div className="user-avatar">{user.name[0]?.toUpperCase()}</div><div className="user-info"><strong>{user.name}</strong><span>{t('Private family space')}</span></div><button className="icon-btn" onClick={signOut} aria-label={t('Sign out')}><LogOut size={17} /></button></div>
       </aside>
       <main id="main-content" className="main-area">
         <header className="topbar">
-          <button ref={mobileMenuButton} className="icon-btn mobile-menu" aria-label="Open navigation" aria-expanded={mobileOpen} aria-controls="primary-navigation" onClick={() => setMobileOpen(true)}><Menu size={20} /></button>
+          <button ref={mobileMenuButton} className="icon-btn mobile-menu" aria-label={t('Open navigation')} aria-expanded={mobileOpen} aria-controls="primary-navigation" onClick={() => setMobileOpen(true)}><Menu size={20} /></button>
           <div className="top-location">
             <MapPin size={15} />
             <button ref={locationToggle} aria-expanded={searchOpen} aria-controls="global-location-search" onClick={() => setSearchOpen(!searchOpen)}>{place.name}<ChevronDown size={14} /></button>
             {searchOpen && <div id="global-location-search" className="location-popover" role="region" aria-label="Location search">
-              <label htmlFor="place-search">Find a city</label>
-              <input autoFocus id="place-search" aria-controls="global-location-results" aria-describedby={query.trim().length >= 2 ? 'global-location-status' : undefined} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search any city…" onKeyDown={(event) => { if (event.key === 'Escape') closeLocationSearch() }} />
+              <label htmlFor="place-search">{t('Find a city')}</label>
+              <input autoFocus id="place-search" aria-controls="global-location-results" aria-describedby={query.trim().length >= 2 ? 'global-location-status' : undefined} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t('Search any city…')} onKeyDown={(event) => { if (event.key === 'Escape') closeLocationSearch() }} />
               <div id="global-location-results" className="location-results" aria-relevant="additions text">
                 {results.map((result) => <button type="button" key={`${result.name}-${result.latitude}`} onClick={() => { setPlace(result); setQuery(''); setResults([]); closeLocationSearch() }}><MapPin size={14} aria-hidden="true" /><span>{result.name}<small>{[result.admin1, result.country].filter(Boolean).join(', ')}</small></span></button>)}
                 <small id="global-location-status" className="muted" role="status" aria-live="polite" aria-atomic="true">{locationSearchStatus}</small>
-                {!query && <button type="button" onClick={() => { setPlace(defaultPlace); closeLocationSearch() }}><MapPin size={14} aria-hidden="true" /><span>New Delhi<small>India · default location</small></span></button>}
+                {!query && <button type="button" onClick={() => { setPlace(defaultPlace); closeLocationSearch() }}><MapPin size={14} aria-hidden="true" /><span>New Delhi<small>{t('India · default location')}</small></span></button>}
               </div>
             </div>}
           </div>
           <div className="topbar-right">
             <ThemeToggle compact />
-            <div className="live-status" role="status" aria-live="polite"><span aria-hidden="true" className={airLoading ? 'status-loading' : ''} />{airLoading ? 'Updating air data' : air ? 'Live data' : 'Data unavailable'}</div>
-            <NavLink className="alerts-shortcut" to="/alerts" aria-label="View air alerts"><Bell size={18} />{air && air.current.aqi > 100 && <i />}</NavLink>
+            <div className="live-status" role="status" aria-live="polite"><span aria-hidden="true" className={airLoading ? 'status-loading' : ''} />{airLoading ? t('Updating air data') : air ? t('Live data') : t('Data unavailable')}</div>
+            <NavLink className="alerts-shortcut" to="/alerts" aria-label={t('View air alerts')}><Bell size={18} />{air && air.current.aqi > 100 && <i />}</NavLink>
             <div className="top-avatar" aria-hidden="true">{user.name[0]?.toUpperCase()}</div>
           </div>
         </header>
         <div className="content-wrap">
-          <div className="page-title-row"><span className="page-context">{pageTitle[location.pathname] || 'Breathe Easy'}</span><span className="date-label">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })}</span></div>
+          <div className="page-title-row"><span className="page-context">{t(pageTitle[location.pathname] || 'Breathe Easy')}</span><span className="date-label">{new Date().toLocaleDateString(language === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'long', day: 'numeric', month: 'short' })}</span></div>
           {children}
-          <footer className="footer"><span>Designed for real days, not perfect ones.</span><span>Air data: Open-Meteo · General guidance only</span></footer>
+          <footer className="footer"><span>{t('Designed for real days, not perfect ones.')}</span><span>{t('Air data: Open-Meteo · General guidance only')}</span></footer>
         </div>
       </main>
-      {mobileOpen && <button className="mobile-close" aria-label="Close navigation" onClick={closeMobileNav}><X size={20} /></button>}
+      {mobileOpen && <button className="mobile-close" aria-label={t('Close navigation')} onClick={closeMobileNav}><X size={20} /></button>}
     </div>
   )
 }
