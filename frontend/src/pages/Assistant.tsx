@@ -5,23 +5,10 @@ import { api } from '../api'
 import { useApp } from '../context'
 import { useLanguage } from '../language'
 import { Card, PageHeading } from '../components/ui'
+import { getRecognitionLocale, getSpeechRecognitionConstructor, getSpeechTranscript } from '../voiceInput'
+import type { SpeechRecognitionEnvironment, SpeechRecognitionLike } from '../voiceInput'
 
 type Message = { role: 'assistant' | 'user'; text: string; language?: 'en' | 'hi'; demo?: boolean }
-type VoiceRecognition = {
-  lang: string
-  interimResults: boolean
-  continuous: boolean
-  onresult: ((event: { results: ArrayLike<{ 0: { transcript: string } }> }) => void) | null
-  onerror: ((event: { error: string }) => void) | null
-  onend: (() => void) | null
-  start: () => void
-  stop: () => void
-}
-type VoiceRecognitionConstructor = new () => VoiceRecognition
-type WindowWithVoiceRecognition = Window & {
-  SpeechRecognition?: VoiceRecognitionConstructor
-  webkitSpeechRecognition?: VoiceRecognitionConstructor
-}
 const starters = [
   'What can I do when the AQI is high?',
   'How can I reduce cooking smoke indoors?',
@@ -37,7 +24,7 @@ export default function Assistant() {
   const [listening, setListening] = useState(false)
   const [error, setError] = useState('')
   const endRef = useRef<HTMLDivElement>(null)
-  const recognitionRef = useRef<VoiceRecognition | null>(null)
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null)
 
   useEffect(() => () => recognitionRef.current?.stop(), [])
 
@@ -73,8 +60,7 @@ export default function Assistant() {
       return
     }
 
-    const voiceWindow = window as WindowWithVoiceRecognition
-    const Recognition = voiceWindow.SpeechRecognition ?? voiceWindow.webkitSpeechRecognition
+    const Recognition = getSpeechRecognitionConstructor(window as Window & SpeechRecognitionEnvironment)
     if (!Recognition) {
       setError(t('Voice input is not supported in this browser. Please type your question instead.'))
       return
@@ -82,11 +68,11 @@ export default function Assistant() {
 
     setError('')
     const recognition = new Recognition()
-    recognition.lang = language === 'hi' ? 'hi-IN' : 'en-IN'
+    recognition.lang = getRecognitionLocale(language)
     recognition.interimResults = false
     recognition.continuous = false
     recognition.onresult = (event) => {
-      const transcript = Array.from(event.results).map((result) => result[0]?.transcript ?? '').join(' ').trim()
+      const transcript = getSpeechTranscript(event.results)
       if (transcript) setInput((previous) => previous ? `${previous} ${transcript}` : transcript)
     }
     recognition.onerror = (event) => {

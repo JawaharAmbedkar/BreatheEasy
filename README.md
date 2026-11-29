@@ -158,7 +158,7 @@ Vite proxies `/api` to `http://localhost:4000`. Open the URL printed by Vite, no
 
 ## Verification
 
-GitHub Actions runs the backend test suite and both production builds on every push and pull request. The backend suite includes API-client tests with an injected fetch function, so it can validate browser request behavior without relying on a live API.
+GitHub Actions runs the Node test suite and both production builds on every push and pull request. The tests cover API-client requests with an injected fetch function, language selection and critical Hindi copy, and the assistant's voice-input browser selection, locale, and transcript parsing. These checks do not require a live API or microphone permission.
 
 ```powershell
 cd backend
