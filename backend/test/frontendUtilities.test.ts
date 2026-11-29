@@ -22,6 +22,8 @@ test('critical app copy has Hindi translations and English remains unchanged', (
     'Dark',
     'Light',
     'Area chart showing hourly US AQI readings for {place} over the last 24 hours. Current reading: {aqi}.',
+    'Switch language to Hindi',
+    'Switch language to English',
   ]
 
   for (const source of criticalCopy) {

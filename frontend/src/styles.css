@@ -473,6 +473,7 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 .language-picker select:focus-visible { outline: 2px solid #527b5d; outline-offset: 2px; border-radius: 4px; }
 .language-picker-compact { min-height: 44px; }
 .language-picker-compact select { min-width: 68px; min-height: 40px; cursor: pointer; }
+.language-toggle { min-width: 88px; min-height: 44px; justify-content: center; gap: 6px; font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
 .auth-topbar { gap: 10px; }
 .auth-topbar .brand { min-width: 0; flex: 1 1 auto; }
 .auth-topbar .language-picker, .auth-topbar .theme-toggle { position: relative; z-index: 1; flex: 0 0 auto; }
@@ -747,13 +748,13 @@ button:disabled { cursor: not-allowed; opacity: .6; }
   .auth-topbar .brand-icon { width: 34px; height: 34px; }
   .auth-topbar .language-picker-compact { gap: 0; padding-right: 5px; padding-left: 5px; }
   .auth-topbar .language-picker-compact > svg { display: none; }
-  .auth-topbar .language-picker-compact select { min-width: 64px; }
+  .auth-topbar .language-toggle { min-width: 76px; }
   .auth-topbar .theme-toggle { min-width: 40px; padding-right: 8px; padding-left: 8px; }
 }
 @media (max-width: 350px) {
   .auth-topbar .brand { gap: 5px; font-size: 14px; }
   .auth-topbar .brand-icon { width: 30px; height: 30px; }
-  .auth-topbar .language-picker-compact select { min-width: 58px; }
+  .auth-topbar .language-toggle { min-width: 70px; }
 }
 @media (forced-colors: active) {
   :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline-color: Highlight !important; }

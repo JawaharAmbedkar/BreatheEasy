@@ -326,6 +326,8 @@ const hindi: Record<string, string> = {
   'Switch to dark theme': 'डार्क थीम पर जाएँ',
   'Dark': 'डार्क',
   'Light': 'लाइट',
+  'Switch language to Hindi': 'भाषा हिंदी में बदलें',
+  'Switch language to English': 'भाषा अंग्रेज़ी में बदलें',
   'Area chart showing hourly US AQI readings for {place} over the last 24 hours. Current reading: {aqi}.': '{place} के पिछले 24 घंटों की प्रति घंटे US AQI रीडिंग का चार्ट। मौजूदा रीडिंग: {aqi}।',
 }
 
