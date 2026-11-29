@@ -5,3 +5,6 @@ export const assistantInput = z.object({
   language: z.enum(['en', 'hi', 'pa']).default('en'),
   context: z.string().max(500).optional(),
 })
+
+export type AssistantInput = z.input<typeof assistantInput>
+export type ParsedAssistantInput = z.output<typeof assistantInput>

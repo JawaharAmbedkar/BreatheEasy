@@ -6,3 +6,8 @@ export const credentials = z.object({
 })
 
 export const registration = credentials.extend({ name: z.string().trim().min(2).max(80) })
+
+export type CredentialsInput = z.input<typeof credentials>
+export type ParsedCredentials = z.output<typeof credentials>
+export type RegistrationInput = z.input<typeof registration>
+export type ParsedRegistration = z.output<typeof registration>

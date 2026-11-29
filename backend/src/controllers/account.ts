@@ -7,6 +7,7 @@ import {
   familyInput,
   favoriteInput,
 } from '../validators/account.js'
+import type { ChecklistKey, ChecklistUpdate, FamilyInput, FavoriteInput } from '../validators/account.js'
 
 const userId = (req: Request) => req.userId!
 
@@ -21,7 +22,7 @@ export async function listFavoritesController(req: Request, res: Response) {
 }
 
 export async function saveFavoriteController(req: Request, res: Response) {
-  const input = favoriteInput.parse(req.body)
+  const input: FavoriteInput = favoriteInput.parse(req.body)
   const favorite = await prisma.favoriteLocation.upsert({
     where: {
       userId_latitude_longitude: {
@@ -58,7 +59,7 @@ export async function listFamilyController(req: Request, res: Response) {
 }
 
 export async function createFamilyController(req: Request, res: Response) {
-  const input = familyInput.parse(req.body)
+  const input: FamilyInput = familyInput.parse(req.body)
   const ownerId = userId(req)
   const count = await prisma.familyMember.count({ where: { userId: ownerId } })
   if (count >= 20) {
@@ -92,8 +93,8 @@ export async function getChecklistController(req: Request, res: Response) {
 }
 
 export async function updateChecklistController(req: Request, res: Response) {
-  const key = checklistKey.parse(req.params.key)
-  const { completed } = checklistUpdate.parse(req.body)
+  const key: ChecklistKey = checklistKey.parse(req.params.key)
+  const { completed }: ChecklistUpdate = checklistUpdate.parse(req.body)
   const ownerId = userId(req)
   const item = await prisma.checklistItem.upsert({
     where: { userId_itemKey: { userId: ownerId, itemKey: key } },

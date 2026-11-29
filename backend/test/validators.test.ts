@@ -42,6 +42,7 @@ test('assistant validator supplies defaults and bounds user input', () => {
 test('account validators constrain family, favorite, and checklist data', () => {
   assert.equal(familyInput.safeParse({ name: 'Sam', ageBand: '5-12', sensitivities: ['asthma'] }).success, true)
   assert.equal(familyInput.safeParse({ name: 'Sam', ageBand: '12', sensitivities: [] }).success, false)
+  assert.equal(familyInput.safeParse({ name: 'Sam', ageBand: '5-12', sensitivities: ['unknown'] }).success, false)
   assert.equal(familyInput.safeParse({ name: 'Sam', ageBand: '5-12', sensitivities: Array(6).fill('asthma') }).success, false)
   assert.equal(favoriteInput.safeParse({ name: 'Delhi', country: 'India', latitude: 28.6, longitude: 77.2 }).success, true)
   assert.equal(favoriteInput.safeParse({ name: 'Delhi', country: 'India', latitude: 91, longitude: 77.2 }).success, false)
@@ -51,4 +52,33 @@ test('account validators constrain family, favorite, and checklist data', () => 
   assert.equal(checklistUpdate.safeParse({ completed: 'true' }).success, false)
   assert.equal(idSchema.safeParse(`c${'x'.repeat(24)}`).success, true)
   assert.equal(idSchema.safeParse('not an id').success, false)
+})
+
+test('Zod schemas return normalized request values for controller contracts', () => {
+  const normalizedRegistration = registration.parse({
+    name: '  Jawahar  ',
+    email: '  USER@example.com ',
+    password: 'long-password',
+  })
+  const normalizedFamilyMember = familyInput.parse({
+    name: '  Aanya  ',
+    ageBand: '13-17',
+    sensitivities: ['asthma'],
+  })
+  const normalizedFavorite = favoriteInput.parse({
+    name: ' New Delhi ',
+    country: ' India ',
+    latitude: 28.6139,
+    longitude: 77.209,
+  })
+
+  assert.deepEqual(normalizedRegistration, {
+    name: 'Jawahar', email: 'user@example.com', password: 'long-password',
+  })
+  assert.deepEqual(normalizedFamilyMember, {
+    name: 'Aanya', ageBand: '13-17', sensitivities: ['asthma'],
+  })
+  assert.deepEqual(normalizedFavorite, {
+    name: 'New Delhi', country: 'India', latitude: 28.6139, longitude: 77.209,
+  })
 })

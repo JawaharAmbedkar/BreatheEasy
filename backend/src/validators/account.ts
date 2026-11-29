@@ -19,3 +19,8 @@ export const checklistKey = z.enum([
 ])
 
 export const checklistUpdate = z.object({ completed: z.boolean() })
+
+export type FamilyInput = z.output<typeof familyInput>
+export type FavoriteInput = z.output<typeof favoriteInput>
+export type ChecklistKey = z.infer<typeof checklistKey>
+export type ChecklistUpdate = z.output<typeof checklistUpdate>

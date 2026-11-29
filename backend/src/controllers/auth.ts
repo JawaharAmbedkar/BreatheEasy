@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import { prisma } from '../lib/prisma.js'
 import { credentials, registration } from '../validators/auth.js'
+import type { ParsedCredentials, ParsedRegistration } from '../validators/auth.js'
 
 export function cookieOptions() {
   const configuredSameSite = process.env.COOKIE_SAME_SITE
@@ -26,7 +27,7 @@ export function issueSession(user: { id: string; name: string; email: string }, 
 }
 
 export async function registerController(req: Request, res: Response) {
-  const input = registration.parse(req.body)
+  const input: ParsedRegistration = registration.parse(req.body)
   const existing = await prisma.user.findUnique({
     where: { email: input.email },
     select: { id: true },
@@ -41,7 +42,7 @@ export async function registerController(req: Request, res: Response) {
 }
 
 export async function loginController(req: Request, res: Response) {
-  const input = credentials.parse(req.body)
+  const input: ParsedCredentials = credentials.parse(req.body)
   const user = await prisma.user.findUnique({ where: { email: input.email } })
   const passwordMatches = user?.passwordHash
     ? await bcrypt.compare(input.password, user.passwordHash)

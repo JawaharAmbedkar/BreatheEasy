@@ -1,4 +1,5 @@
-type AssistantInput = { message: string; language?: 'en' | 'hi' | 'pa'; context?: string }
+import type { AssistantInput } from '../validators/assistant.js'
+
 const demoReply = {
   en: 'I can share general, practical steps—but I do not have a live reading for your location unless one is provided by the app. Check your local AQI source before making outdoor plans. This is general information, not medical advice.',
   hi: 'मैं सामान्य, व्यावहारिक सुझाव दे सकता/सकती हूँ—लेकिन जब तक ऐप लाइव रीडिंग न दिखाए, मुझे आपके स्थान का मौजूदा AQI नहीं पता। बाहर की योजना से पहले स्थानीय AQI देखें। यह सामान्य जानकारी है, चिकित्सा सलाह नहीं।',
