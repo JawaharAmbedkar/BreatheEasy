@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Activity, Bell, Bot, ChevronDown, CloudSun, House, Leaf, LogOut, MapPin, Menu, Plane, Sparkles, Users, Wind, X } from 'lucide-react'
 import { api } from '../api'
@@ -29,6 +29,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, logout, place, setPlace, air, airLoading } = useApp()
   const { language, t } = useLanguage()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia?.('(max-width: 640px)').matches ?? false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<Place[]>([])
@@ -36,18 +37,62 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [searchError, setSearchError] = useState('')
   const mobileMenuButton = useRef<HTMLButtonElement>(null)
   const mobileNavigation = useRef<HTMLElement>(null)
+  const mobileSidebar = useRef<HTMLElement>(null)
+  const mainContent = useRef<HTMLElement>(null)
+  const wasMobileOpen = useRef(false)
   const locationToggle = useRef<HTMLButtonElement>(null)
   const location = useLocation()
   const navigate = useNavigate()
 
-  useEffect(() => setMobileOpen(false), [location.pathname])
   useEffect(() => {
-    if (!mobileOpen) return
+    if (!window.matchMedia) return
+    const media = window.matchMedia('(max-width: 640px)')
+    const updateMobileLayout = (event: MediaQueryListEvent) => {
+      setIsMobile(event.matches)
+      if (!event.matches) setMobileOpen(false)
+    }
+    if (media.addEventListener) {
+      media.addEventListener('change', updateMobileLayout)
+      return () => media.removeEventListener('change', updateMobileLayout)
+    }
+    media.addListener(updateMobileLayout)
+    return () => media.removeListener(updateMobileLayout)
+  }, [])
+  useEffect(() => setMobileOpen(false), [location.pathname])
+  useLayoutEffect(() => {
+    if (mobileSidebar.current) mobileSidebar.current.inert = isMobile && !mobileOpen
+    if (mainContent.current) mainContent.current.inert = mobileOpen
+  }, [isMobile, mobileOpen])
+  useEffect(() => {
+    if (!mobileOpen) {
+      if (wasMobileOpen.current) {
+        wasMobileOpen.current = false
+        mobileMenuButton.current?.focus()
+      }
+      return
+    }
+    wasMobileOpen.current = true
     mobileNavigation.current?.querySelector<HTMLElement>('a')?.focus()
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      setMobileOpen(false)
-      mobileMenuButton.current?.focus()
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setMobileOpen(false)
+        return
+      }
+      if (event.key !== 'Tab') return
+      const focusable = mobileSidebar.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not(:disabled), select:not(:disabled), input:not(:disabled), [tabindex]:not([tabindex="-1"])',
+      )
+      if (!focusable?.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
@@ -81,7 +126,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const closeMobileNav = () => {
     setMobileOpen(false)
-    mobileMenuButton.current?.focus()
   }
   const closeLocationSearch = () => {
     setSearchOpen(false)
@@ -107,14 +151,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="app-shell">
       <a className="skip-link" href="#main-content">{t('Skip to main content')}</a>
       {mobileOpen && <button className="mobile-backdrop" aria-label="Close navigation" aria-hidden="true" tabIndex={-1} onClick={closeMobileNav} />}
-      <aside className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}>
+      <aside ref={mobileSidebar} className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`} role={mobileOpen ? 'dialog' : undefined} aria-modal={mobileOpen || undefined} aria-label={mobileOpen ? t('Navigation menu') : undefined} aria-hidden={isMobile && !mobileOpen}>
         <a className="brand" href="/"><span className="brand-icon"><Wind size={20} /></span><span>Breathe<span className="brand-light">Easy</span><small>{t('YOUR FAMILY AIR GUIDE')}</small></span></a>
         {menu}
         <div className="sidebar-card"><div className="sidebar-leaf"><Leaf size={17} /></div><strong>{t('One breath at a time')}</strong><p>{t('Small, doable habits make healthier routines stick.')}</p><NavLink to="/planner">{t('See today’s plan')} <span>↗</span></NavLink></div>
         <div className="sidebar-language"><LanguageSelect /></div>
         <div className="user-row"><div className="user-avatar">{user.name[0]?.toUpperCase()}</div><div className="user-info"><strong>{user.name}</strong><span>{t('Private family space')}</span></div><button className="icon-btn" onClick={signOut} aria-label={t('Sign out')}><LogOut size={17} /></button></div>
+        {mobileOpen && <button className="mobile-close" aria-label={t('Close navigation')} onClick={closeMobileNav}><X size={20} /></button>}
       </aside>
-      <main id="main-content" className="main-area">
+      <main ref={mainContent} id="main-content" className="main-area">
         <header className="topbar">
           <button ref={mobileMenuButton} className="icon-btn mobile-menu" aria-label={t('Open navigation')} aria-expanded={mobileOpen} aria-controls="primary-navigation" onClick={() => setMobileOpen(true)}><Menu size={20} /></button>
           <div className="top-location">
@@ -143,7 +188,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <footer className="footer"><span>{t('Designed for real days, not perfect ones.')}</span><span>{t('Air data: Open-Meteo · General guidance only')}</span></footer>
         </div>
       </main>
-      {mobileOpen && <button className="mobile-close" aria-label={t('Close navigation')} onClick={closeMobileNav}><X size={20} /></button>}
     </div>
   )
 }

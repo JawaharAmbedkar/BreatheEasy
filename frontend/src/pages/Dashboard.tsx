@@ -34,12 +34,12 @@ export default function Dashboard() {
       <div className="dashboard-grid">
         <Card className="trend-card">
           <div className="section-heading"><div><span className="eyebrow">{t('THE LAST 24 HOURS')}</span><h2>{t('AQI trend')}</h2><p>{t('Hourly readings from your selected area')}</p></div><Link className="quiet-link" to="/live">{t('Details')} <ArrowRight size={14} /></Link></div>
-          <div className="chart-wrap" role="img" aria-label={`Area chart showing hourly US AQI readings for ${place.name} over the last 24 hours. Current reading: ${air.current.aqi}.`}><ResponsiveContainer width="100%" height="100%">
+          <div className="chart-wrap" role="img" aria-label={t('Area chart showing hourly US AQI readings for {place} over the last 24 hours. Current reading: {aqi}.').replace('{place}', place.name).replace('{aqi}', String(air.current.aqi))}><ResponsiveContainer width="100%" height="100%">
             <AreaChart data={air.history} margin={{ left: -18, right: 4, top: 10, bottom: 0 }}>
               <defs><linearGradient id="aqi-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#638b6e" stopOpacity={0.28} /><stop offset="100%" stopColor="#638b6e" stopOpacity={0} /></linearGradient></defs>
               <CartesianGrid stroke="#e8ece5" strokeDasharray="3 5" vertical={false} />
-              <XAxis dataKey="time" tickFormatter={(value: string) => new Date(value).toLocaleTimeString(language === 'hi' ? 'hi-IN' : 'en-IN', { hour: 'numeric', timeZone: air.timezone })} tickLine={false} axisLine={false} tick={{ fill: '#88928a', fontSize: 10 }} minTickGap={35} />
-              <YAxis tickLine={false} axisLine={false} tick={{ fill: '#88928a', fontSize: 10 }} />
+              <XAxis dataKey="time" tickFormatter={(value: string) => new Date(value).toLocaleTimeString(language === 'hi' ? 'hi-IN' : 'en-IN', { hour: 'numeric', timeZone: air.timezone })} tickLine={false} axisLine={false} tick={{ fill: '#5b685d', fontSize: 11 }} minTickGap={35} />
+              <YAxis tickLine={false} axisLine={false} tick={{ fill: '#5b685d', fontSize: 11 }} />
               <Tooltip labelFormatter={(value) => new Date(value).toLocaleString(language === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: air.timezone })} contentStyle={{ border: '1px solid #e4e9e1', borderRadius: 10, boxShadow: '0 8px 30px #1c332610' }} />
               <Area type="monotone" dataKey="aqi" name="US AQI" stroke="#527b5d" strokeWidth={2.2} fill="url(#aqi-fill)" />
             </AreaChart>

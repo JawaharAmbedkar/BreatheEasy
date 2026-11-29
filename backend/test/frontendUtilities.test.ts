@@ -16,6 +16,12 @@ test('critical app copy has Hindi translations and English remains unchanged', (
     'These notes are generated only when you open this app. They do not replace local emergency warnings.',
     'Ask what’s on your mind.',
     'Voice input is not supported in this browser. Please type your question instead.',
+    'Navigation menu',
+    'Switch to light theme',
+    'Switch to dark theme',
+    'Dark',
+    'Light',
+    'Area chart showing hourly US AQI readings for {place} over the last 24 hours. Current reading: {aqi}.',
   ]
 
   for (const source of criticalCopy) {

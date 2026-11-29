@@ -321,6 +321,12 @@ const hindi: Record<string, string> = {
   'Voice input is not supported in this browser. Please type your question instead.': 'इस ब्राउज़र में आवाज़ से सवाल पूछना उपलब्ध नहीं है। कृपया सवाल लिखें।',
   'Microphone access was denied. Allow it in your browser settings and try again.': 'माइक्रोफ़ोन की अनुमति नहीं मिली। ब्राउज़र सेटिंग में अनुमति देकर फिर कोशिश करें।',
   'Voice input failed. Please type your question or try again.': 'आवाज़ से इनपुट नहीं हो सका। कृपया सवाल लिखें या फिर कोशिश करें।',
+  'Navigation menu': 'नेविगेशन मेनू',
+  'Switch to light theme': 'लाइट थीम पर जाएँ',
+  'Switch to dark theme': 'डार्क थीम पर जाएँ',
+  'Dark': 'डार्क',
+  'Light': 'लाइट',
+  'Area chart showing hourly US AQI readings for {place} over the last 24 hours. Current reading: {aqi}.': '{place} के पिछले 24 घंटों की प्रति घंटे US AQI रीडिंग का चार्ट। मौजूदा रीडिंग: {aqi}।',
 }
 
 export function translate(language: Language, source: string): string {

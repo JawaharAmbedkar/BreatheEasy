@@ -38,7 +38,7 @@ export function AuthPage({ onAuthenticated, apiUnavailable, googleMessage }: {
 
   return (
     <main id="main-content" className="auth-page">
-      <a className="skip-link" href="#auth-form">Skip to sign-in form</a>
+      <a className="skip-link" href="#auth-form">{t('Skip to sign-in form')}</a>
       <header className="auth-topbar">
         <a className="brand" href="/" aria-label="Breathe Easy home">
           <span className="brand-icon" aria-hidden="true"><Wind size={20} /></span>

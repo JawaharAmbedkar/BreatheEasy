@@ -758,3 +758,34 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 @media (forced-colors: active) {
   :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline-color: Highlight !important; }
 }
+
+/* WCAG-friendly target sizes and readable supporting copy. */
+.icon-btn, .alerts-shortcut, .mobile-close, .chat-input button { min-width: 44px; min-height: 44px; }
+.button.small, .top-location > button, .location-results button, .favorite-location,
+.sensitivity-options label, .check-item, .starter-questions button, .dismiss-alerts { min-height: 44px; }
+.auth-card input { min-height: 44px; }
+.chat-input button { width: 44px; height: 44px; }
+.chat-input .voice-button { width: 44px; height: 44px; }
+.mobile-close { width: 44px; height: 44px; }
+.sensitivity-options label { padding-right: 11px; padding-left: 11px; }
+.app-shell :is(p, small, label, button, input, select, textarea, .nav-link, .live-status,
+  .page-title-row, .footer, .user-info strong, .health-note, .data-footnote) { font-size: 12px; }
+.auth-page :is(p, small, label, button, .auth-foot, .auth-note, .auth-switch,
+  .auth-divider, .secure-note, .google-button) { font-size: 12px; }
+.sidebar .brand small { font-size: 10px; }
+.app-shell .eyebrow, .auth-page .eyebrow, .app-shell .nav-caption { font-size: 10px; }
+.skip-link { font-size: 12px; }
+
+/* Keep mobile form controls readable and comfortable to operate. */
+.app-shell input:not([type="checkbox"]), .app-shell select:not(.language-picker select),
+.auth-card input { min-height: 44px; font-size: 16px; }
+.app-shell input[type="checkbox"] { width: 20px; height: 20px; accent-color: #527b5d; }
+.language-picker select { min-height: 44px; font-size: 12px; }
+
+@media (max-width: 640px) {
+  .mobile-menu { width: 44px; height: 44px; }
+  .alerts-shortcut { width: 44px; height: 44px; }
+}
+@media (max-width: 360px) {
+  .top-avatar { display: none; }
+}
