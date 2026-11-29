@@ -18,7 +18,7 @@ export function LanguageSelect({ compact = false }: { compact?: boolean }) {
         onClick={() => setLanguage(nextLanguage)}
       >
         <Languages size={16} aria-hidden="true" />
-        <span aria-hidden="true">{nextLanguage === 'hi' ? 'हिन्दी' : 'English'}</span>
+        <span aria-hidden="true">{language === 'hi' ? 'हिन्दी' : 'English'}</span>
       </button>
     )
   }
